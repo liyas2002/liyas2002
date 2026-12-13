@@ -1,0 +1,14 @@
+services:
+  youtube-live:
+    build: .
+    container_name: youtube-24-7
+    restart: unless-stopped
+    environment:
+      YOUTUBE_STREAM_KEY: ${YOUTUBE_STREAM_KEY}
+      YOUTUBE_RTMP_URL: ${YOUTUBE_RTMP_URL:-rtmp://a.rtmp.youtube.com/live2}
+      VIDEO_PATH: /media/video.mp4
+      VIDEO_BITRATE: ${VIDEO_BITRATE:-4500k}
+      VIDEO_BUFSIZE: ${VIDEO_BUFSIZE:-9000k}
+      AUDIO_BITRATE: ${AUDIO_BITRATE:-128k}
+    volumes:
+      - ./media:/media:ro
